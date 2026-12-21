@@ -31,8 +31,8 @@ a{color:inherit;text-decoration:none}
 .hero h1{margin-top:38px;font-size:clamp(40px,7vw,64px);font-weight:700;letter-spacing:-.5px;line-height:1.12;color:#1d1d1f}
 .hero .lede{margin-top:18px;font-size:clamp(18px,3vw,24px);color:#6e6e73}
 .hero .lede b{color:#e63b2e;font-weight:600}
-.hero .unofficial{margin-top:14px;font-size:13px;color:#aeaeb2}
-.hero .features{margin-top:30px;font-size:15px;color:#86868b;letter-spacing:1px}
+.hero .unofficial{margin-top:14px;font-size:13px;color:#6e6e73}
+.hero .features{margin-top:30px;font-size:15px;color:#6e6e73;letter-spacing:1px}
 .hero .features span{margin:0 4px}
 .hero .features i{font-style:normal;color:rgba(0,0,0,.18)}
 .hero .cta{margin-top:42px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
@@ -46,10 +46,11 @@ a{color:inherit;text-decoration:none}
   box-shadow:0 10px 28px rgba(0,0,0,.06);
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .btn-win:hover{transform:translateY(-2px);background:#fff}
-.hero .meta{margin-top:30px;font-size:13.5px;color:#aeaeb2}
-.hero .meta a{color:#86868b}
+.hero .meta{margin-top:30px;font-size:13.5px;color:#6e6e73}
+.hero .meta a{color:#515154}
 .hero .meta a:hover{color:#e63b2e;text-decoration:underline}
-.scroll-hint{margin-top:54px;font-size:12px;color:#c7c7cc;letter-spacing:2px}
+.scroll-hint{display:inline-block;margin-top:44px;font-size:12.5px;color:#86868b;letter-spacing:1.5px;transition:color .18s ease}
+.scroll-hint:hover{color:#e63b2e}
 
 section{padding:30px 0 10px}
 section h2{font-size:26px;font-weight:700;text-align:center;letter-spacing:-.3px;color:#1d1d1f}
@@ -62,7 +63,7 @@ details{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);b
 summary{cursor:pointer;list-style:none;padding:17px 0;font-size:16px;font-weight:600;color:#1d1d1f;
   display:flex;justify-content:space-between;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:21px;font-weight:300;color:#aeaeb2;transition:transform .2s}
+summary::after{content:"+";font-size:21px;font-weight:300;color:#86868b;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details .ans{padding:0 0 19px;color:#6e6e73;font-size:14.5px}
 details .ans a{color:#e63b2e}
@@ -70,13 +71,13 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;
   background:rgba(0,0,0,.05);padding:3px 9px;border-radius:8px;color:#1d1d1f;word-break:break-all}
 
 footer{margin-top:80px;padding:44px 24px 50px;text-align:center;border-top:1px solid rgba(0,0,0,.06)}
-footer .legal{margin:0 auto;max-width:720px;font-size:12.5px;color:#aeaeb2;line-height:1.75}
-footer .legal a{color:#86868b}
+footer .legal{margin:0 auto;max-width:720px;font-size:12.5px;color:#6e6e73;line-height:1.75}
+footer .legal a{color:#515154}
 footer .legal a:hover{color:#e63b2e;text-decoration:underline}
 
 /* step picker modal */
 button.btn{border:none;cursor:pointer;font-family:inherit}
-.hero .meta button{border:none;background:none;font:inherit;color:#86868b;cursor:pointer;padding:0}
+.hero .meta button{border:none;background:none;font:inherit;color:#515154;cursor:pointer;padding:0}
 .hero .meta button:hover{color:#e63b2e;text-decoration:underline}
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
 .modal.open{display:flex}
@@ -91,22 +92,22 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
 .modal-close{position:absolute;top:14px;right:16px;width:32px;height:32px;border:none;border-radius:50%;
   background:rgba(0,0,0,.05);color:#86868b;font-size:16px;cursor:pointer;line-height:1}
 .modal-close:hover{background:rgba(0,0,0,.1);color:#1d1d1f}
-.modal-step{font-size:12px;letter-spacing:2px;color:#aeaeb2;font-weight:600}
+.modal-step{font-size:12px;letter-spacing:2px;color:#6e6e73;font-weight:600}
 .modal-card h3{margin-top:8px;font-size:23px;font-weight:700;color:#1d1d1f}
-.modal-card .hint{margin-top:6px;font-size:13.5px;color:#aeaeb2}
+.modal-card .hint{margin-top:6px;font-size:13.5px;color:#6e6e73}
 .opt-list{margin-top:24px;display:flex;flex-direction:column;gap:11px}
 .opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;cursor:pointer;
   padding:17px 20px;border-radius:18px;border:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.9);
   font-family:inherit;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
 .opt:hover{transform:translateY(-1px);border-color:rgba(255,90,60,.5);box-shadow:0 10px 26px rgba(255,90,60,.14)}
 .opt b{font-size:16.5px;font-weight:600;color:#1d1d1f}
-.opt span{font-size:13px;color:#aeaeb2}
+.opt span{font-size:13px;color:#6e6e73}
 .opt.hot{border-color:rgba(255,90,60,.45);background:linear-gradient(135deg,rgba(255,90,60,.09),rgba(255,138,92,.09))}
-.modal-back{margin-top:20px;border:none;background:none;font:inherit;font-size:14px;color:#86868b;cursor:pointer}
+.modal-back{margin-top:20px;border:none;background:none;font:inherit;font-size:14px;color:#6e6e73;cursor:pointer}
 .modal-back:hover{color:#e63b2e}
 .dl-done{margin-top:24px}
 .dl-done .btn{width:100%;padding:17px;font-size:17px}
-.dl-alt{margin-top:14px;font-size:13.5px;color:#aeaeb2}
+.dl-alt{margin-top:14px;font-size:13.5px;color:#6e6e73}
 .dl-alt a{color:#e63b2e}
 .dl-alt a:hover{text-decoration:underline}
 @media(max-width:520px){.modal-card{padding:30px 22px 26px}}
@@ -126,6 +127,7 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
     <button class="btn btn-big btn-win" type="button" onclick="openPicker('win')">下载 Windows 版</button>
   </div>
   <p class="meta">最新版本 v10.0.8 · macOS 13+ / Windows x64 / Linux x64 · 免费开源 · <button type="button" onclick="openPicker('linux')">Linux 版下载</button> · <a href="#faq">安装说明</a></p>
+  <a class="scroll-hint" href="#faq">向下查看安装说明 ↓</a>
 </header>
 
 <main class="wrap">
@@ -167,20 +169,22 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
   </div>
 </div>
 <script>
-var MIRROR='https://pub-92abf9eeec714f3ba82e72b12f1d1bad.r2.dev/v10.0.8/';
-var GITHUB='https://github.com/jackotom/hongguo-drama/releases/download/v10.0.8/';
+var VERSION='10.0.8';
+var TAG='v'+VERSION;
+var MIRROR='https://pub-92abf9eeec714f3ba82e72b12f1d1bad.r2.dev/'+TAG+'/';
+var GITHUB='https://github.com/jackotom/hongguo-drama/releases/download/'+TAG+'/';
 var FLOWS={
   mac:{title:'下载 macOS 版',step1:'选择你的芯片',hint:'不确定？点屏幕左上角  →「关于本机」查看芯片',
     options:[
-      {id:'arm64',label:'Apple Silicon',sub:'M1 / M2 / M3 / M4 芯片',file:'Hongguo-10.0.8-mac-arm64.dmg',alt:'hongguo-downloader-10.0.8-mac-arm64.zip',altLabel:'下载 ZIP 版'},
-      {id:'x64',label:'Intel',sub:'Intel 芯片的 Mac',file:'Hongguo-10.0.8-mac-x64.dmg',alt:'hongguo-downloader-10.0.8-mac-x64.zip',altLabel:'下载 ZIP 版'}]},
+      {id:'arm64',label:'Apple Silicon',sub:'M1 / M2 / M3 / M4 芯片',file:'Hongguo-'+VERSION+'-mac-arm64.dmg',alt:'hongguo-downloader-'+VERSION+'-mac-arm64.zip',altLabel:'下载 ZIP 版'},
+      {id:'x64',label:'Intel',sub:'Intel 芯片的 Mac',file:'Hongguo-'+VERSION+'-mac-x64.dmg',alt:'hongguo-downloader-'+VERSION+'-mac-x64.zip',altLabel:'下载 ZIP 版'}]},
   win:{title:'下载 Windows 版',step1:'选择版本',hint:'不确定就选安装版',
     options:[
-      {id:'setup',label:'安装版',sub:'推荐 · 正常安装到电脑',file:'hongguo-downloader-10.0.8-win-x64-setup.exe'},
-      {id:'exe',label:'便携版 EXE',sub:'免安装 · 下载即用',file:'hongguo-downloader-10.0.8-win-x64.exe'},
-      {id:'zip',label:'便携版 ZIP',sub:'免安装 · 压缩包',file:'hongguo-downloader-10.0.8-win-x64.zip'}]},
+      {id:'setup',label:'安装版',sub:'推荐 · 正常安装到电脑',file:'hongguo-downloader-'+VERSION+'-win-x64-setup.exe'},
+      {id:'exe',label:'便携版 EXE',sub:'免安装 · 下载即用',file:'hongguo-downloader-'+VERSION+'-win-x64.exe'},
+      {id:'zip',label:'便携版 ZIP',sub:'免安装 · 压缩包',file:'hongguo-downloader-'+VERSION+'-win-x64.zip'}]},
   linux:{title:'下载 Linux 版',step1:null,hint:'',
-    options:[{id:'appimage',label:'AppImage',sub:'Linux x64',file:'hongguo-downloader-10.0.8-linux-x64.AppImage'}]}
+    options:[{id:'appimage',label:'AppImage',sub:'Linux x64',file:'hongguo-downloader-'+VERSION+'-linux-x64.AppImage'}]}
 };
 var state={flow:null,choice:null};
 function el(id){return document.getElementById(id)}
@@ -210,7 +214,7 @@ function renderStep1(){
 }
 function renderStep2(){
   var f=FLOWS[state.flow],o=state.choice;
-  el('picker-step').textContent=f.step1?'第 2 步 / 共 2 步':'选择下载节点';
+  el('picker-step').textContent=f.step1?'第 2 步 / 共 2 步':f.title;
   el('picker-title').textContent='选择下载节点';
   el('picker-hint').textContent=f.title.replace('下载 ','')+' · '+o.label+'，两个节点文件完全一致';
   el('picker-back').hidden=!f.step1;
