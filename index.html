@@ -51,31 +51,9 @@ a{color:inherit;text-decoration:none}
 .hero .meta a:hover{color:#e63b2e;text-decoration:underline}
 .scroll-hint{margin-top:54px;font-size:12px;color:#c7c7cc;letter-spacing:2px}
 
-/* download nodes */
 section{padding:30px 0 10px}
 section h2{font-size:26px;font-weight:700;text-align:center;letter-spacing:-.3px;color:#1d1d1f}
-section .sub{margin-top:10px;text-align:center;color:#86868b;font-size:14.5px}
-.dl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:36px}
-@media(max-width:720px){.dl-grid{grid-template-columns:1fr}.btn-big{padding:16px 30px;font-size:16.5px}}
-.dl-card{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:26px 26px 28px;
-  box-shadow:0 12px 36px rgba(120,80,60,.08);
-  -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%)}
-.dl-card h3{font-size:19px;font-weight:600;color:#1d1d1f}
-.dl-sub{color:#aeaeb2;font-size:13.5px;margin-top:3px}
-.node-label{display:flex;align-items:center;gap:8px;margin:20px 0 10px;font-size:12.5px;font-weight:600;letter-spacing:1px;color:#86868b}
-.dot{width:7px;height:7px;border-radius:50%}
-.dot-mirror{background:#ff5a3c}
-.dot-github{background:#c7c7cc}
-.btn-row{display:flex;gap:9px;flex-wrap:wrap}
-.btn-sm{padding:10px 20px;font-size:14.5px;border-radius:980px}
-.btn-primary{background:linear-gradient(135deg,#ff5a3c,#ff8a5c);color:#fff;box-shadow:0 8px 20px rgba(255,90,60,.26)}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(255,90,60,.32)}
-.btn-glass{background:#fff;border:1px solid rgba(0,0,0,.09);color:#1d1d1f;box-shadow:0 4px 14px rgba(0,0,0,.04)}
-.btn-glass:hover{transform:translateY(-1px);border-color:rgba(0,0,0,.16)}
-.dl-note{margin-top:24px;color:#aeaeb2;font-size:13.5px;text-align:center}
-.dl-note a{color:#e63b2e}
-.dl-note a:hover{text-decoration:underline}
-
+@media(max-width:720px){.btn-big{padding:16px 30px;font-size:16.5px}}
 /* faq */
 .faq{margin-top:32px;display:flex;flex-direction:column;gap:10px}
 details{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:2px 24px;
@@ -95,6 +73,43 @@ footer{margin-top:80px;padding:44px 24px 50px;text-align:center;border-top:1px s
 footer .legal{margin:0 auto;max-width:720px;font-size:12.5px;color:#aeaeb2;line-height:1.75}
 footer .legal a{color:#86868b}
 footer .legal a:hover{color:#e63b2e;text-decoration:underline}
+
+/* step picker modal */
+button.btn{border:none;cursor:pointer;font-family:inherit}
+.hero .meta button{border:none;background:none;font:inherit;color:#86868b;cursor:pointer;padding:0}
+.hero .meta button:hover{color:#e63b2e;text-decoration:underline}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-bg{position:absolute;inset:0;background:rgba(60,40,35,.28);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.modal-card{position:relative;width:100%;max-width:440px;border-radius:28px;padding:34px 30px 30px;text-align:center;
+  background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 30px 80px rgba(120,70,50,.22);
+  -webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);
+  animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:14px;right:16px;width:32px;height:32px;border:none;border-radius:50%;
+  background:rgba(0,0,0,.05);color:#86868b;font-size:16px;cursor:pointer;line-height:1}
+.modal-close:hover{background:rgba(0,0,0,.1);color:#1d1d1f}
+.modal-step{font-size:12px;letter-spacing:2px;color:#aeaeb2;font-weight:600}
+.modal-card h3{margin-top:8px;font-size:23px;font-weight:700;color:#1d1d1f}
+.modal-card .hint{margin-top:6px;font-size:13.5px;color:#aeaeb2}
+.opt-list{margin-top:24px;display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;cursor:pointer;
+  padding:17px 20px;border-radius:18px;border:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.9);
+  font-family:inherit;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.opt:hover{transform:translateY(-1px);border-color:rgba(255,90,60,.5);box-shadow:0 10px 26px rgba(255,90,60,.14)}
+.opt b{font-size:16.5px;font-weight:600;color:#1d1d1f}
+.opt span{font-size:13px;color:#aeaeb2}
+.opt.hot{border-color:rgba(255,90,60,.45);background:linear-gradient(135deg,rgba(255,90,60,.09),rgba(255,138,92,.09))}
+.modal-back{margin-top:20px;border:none;background:none;font:inherit;font-size:14px;color:#86868b;cursor:pointer}
+.modal-back:hover{color:#e63b2e}
+.dl-done{margin-top:24px}
+.dl-done .btn{width:100%;padding:17px;font-size:17px}
+.dl-alt{margin-top:14px;font-size:13.5px;color:#aeaeb2}
+.dl-alt a{color:#e63b2e}
+.dl-alt a:hover{text-decoration:underline}
+@media(max-width:520px){.modal-card{padding:30px 22px 26px}}
 </style>
 </head>
 <body>
@@ -107,53 +122,13 @@ footer .legal a:hover{color:#e63b2e;text-decoration:underline}
   <p class="unofficial">非官方第三方客户端，与红果短剧及其运营方无隶属或授权关系</p>
   <p class="features"><span>沉浸式刷剧</span><i>·</i><span>自动连播</span><i>·</i><span>断点续播</span><i>·</i><span>倍速播放</span><i>·</i><span>整剧下载</span></p>
   <div class="cta">
-    <a class="btn btn-big btn-mac" href="#download">下载 macOS 版</a>
-    <a class="btn btn-big btn-win" href="#download">下载 Windows 版</a>
+    <button class="btn btn-big btn-mac" type="button" onclick="openPicker('mac')">下载 macOS 版</button>
+    <button class="btn btn-big btn-win" type="button" onclick="openPicker('win')">下载 Windows 版</button>
   </div>
-  <p class="meta">最新版本 v10.0.8 · macOS 13+ / Windows x64 / Linux x64 · 免费开源 · <a href="#faq">安装说明</a></p>
-  <p class="scroll-hint">向下选择下载节点 ↓</p>
+  <p class="meta">最新版本 v10.0.8 · macOS 13+ / Windows x64 / Linux x64 · 免费开源 · <button type="button" onclick="openPicker('linux')">Linux 版下载</button> · <a href="#faq">安装说明</a></p>
 </header>
 
 <main class="wrap">
-  <section id="download">
-    <h2>选择下载节点</h2>
-    <p class="sub">镜像节点速度优先，GitHub 节点为官方发布源，文件完全一致。</p>
-    <div class="dl-grid">
-      <article class="dl-card reveal">
-        <h3>macOS · Apple Silicon</h3>
-        <p class="dl-sub">M1–M4 芯片 · macOS 13 及以上</p>
-        <p class="node-label"><span class="dot dot-mirror"></span>镜像节点下载</p>
-        <div class="btn-row"><a class="btn btn-primary btn-sm" href="https://pub-92abf9eeec714f3ba82e72b12f1d1bad.r2.dev/v10.0.8/Hongguo-10.0.8-mac-arm64.dmg">下载 DMG</a><a class="btn btn-primary btn-sm" href="https://pub-92abf9eeec714f3ba82e72b12f1d1bad.r2.dev/v10.0.8/hongguo-downloader-10.0.8-mac-arm64.zip">ZIP</a></div>
-        <p class="node-label"><span class="dot dot-github"></span>GitHub 节点下载</p>
-        <div class="btn-row"><a class="btn btn-glass btn-sm" href="https://github.com/jackotom/hongguo-drama/releases/download/v10.0.8/Hongguo-10.0.8-mac-arm64.dmg">下载 DMG</a><a class="btn btn-glass btn-sm" href="https://github.com/jackotom/hongguo-drama/releases/download/v10.0.8/hongguo-downloader-10.0.8-mac-arm64.zip">ZIP</a></div>
-      </article>
-      <article class="dl-card reveal">
-        <h3>macOS · Intel</h3>
-        <p class="dl-sub">Intel 芯片 · macOS 13 及以上</p>
-        <p class="node-label"><span class="dot dot-mirror"></span>镜像节点下载</p>
-        <div class="btn-row"><a class="btn btn-primary btn-sm" href="https://pub-92abf9eeec714f3ba82e72b12f1d1bad.r2.dev/v10.0.8/Hongguo-10.0.8-mac-x64.dmg">下载 DMG</a><a class="btn btn-primary btn-sm" href="https://pub-92abf9eeec714f3ba82e72b12f1d1bad.r2.dev/v10.0.8/hongguo-downloader-10.0.8-mac-x64.zip">ZIP</a></div>
-        <p class="node-label"><span class="dot dot-github"></span>GitHub 节点下载</p>
-        <div class="btn-row"><a class="btn btn-glass btn-sm" href="https://github.com/jackotom/hongguo-drama/releases/download/v10.0.8/Hongguo-10.0.8-mac-x64.dmg">下载 DMG</a><a class="btn btn-glass btn-sm" href="https://github.com/jackotom/hongguo-drama/releases/download/v10.0.8/hongguo-downloader-10.0.8-mac-x64.zip">ZIP</a></div>
-      </article>
-      <article class="dl-card reveal">
-        <h3>Windows</h3>
-        <p class="dl-sub">Windows x64 · 安装版与便携版</p>
-        <p class="node-label"><span class="dot dot-mirror"></span>镜像节点下载</p>
-        <div class="btn-row"><a class="btn btn-primary btn-sm" href="https://pub-92abf9eeec714f3ba82e72b12f1d1bad.r2.dev/v10.0.8/hongguo-downloader-10.0.8-win-x64-setup.exe">安装版</a><a class="btn btn-primary btn-sm" href="https://pub-92abf9eeec714f3ba82e72b12f1d1bad.r2.dev/v10.0.8/hongguo-downloader-10.0.8-win-x64.exe">便携版 EXE</a><a class="btn btn-primary btn-sm" href="https://pub-92abf9eeec714f3ba82e72b12f1d1bad.r2.dev/v10.0.8/hongguo-downloader-10.0.8-win-x64.zip">便携版 ZIP</a></div>
-        <p class="node-label"><span class="dot dot-github"></span>GitHub 节点下载</p>
-        <div class="btn-row"><a class="btn btn-glass btn-sm" href="https://github.com/jackotom/hongguo-drama/releases/download/v10.0.8/hongguo-downloader-10.0.8-win-x64-setup.exe">安装版</a><a class="btn btn-glass btn-sm" href="https://github.com/jackotom/hongguo-drama/releases/download/v10.0.8/hongguo-downloader-10.0.8-win-x64.exe">便携版 EXE</a><a class="btn btn-glass btn-sm" href="https://github.com/jackotom/hongguo-drama/releases/download/v10.0.8/hongguo-downloader-10.0.8-win-x64.zip">便携版 ZIP</a></div>
-      </article>
-      <article class="dl-card reveal">
-        <h3>Linux</h3>
-        <p class="dl-sub">Linux x64 · AppImage</p>
-        <p class="node-label"><span class="dot dot-mirror"></span>镜像节点下载</p>
-        <div class="btn-row"><a class="btn btn-primary btn-sm" href="https://pub-92abf9eeec714f3ba82e72b12f1d1bad.r2.dev/v10.0.8/hongguo-downloader-10.0.8-linux-x64.AppImage">下载 AppImage</a></div>
-        <p class="node-label"><span class="dot dot-github"></span>GitHub 节点下载</p>
-        <div class="btn-row"><a class="btn btn-glass btn-sm" href="https://github.com/jackotom/hongguo-drama/releases/download/v10.0.8/hongguo-downloader-10.0.8-linux-x64.AppImage">下载 AppImage</a></div>
-      </article>
-    </div>
-    <p class="dl-note">下载不顺时，可到 <a href="https://github.com/jackotom/hongguo-drama/releases/tag/v10.0.8">GitHub v10.0.8 发布页</a> 直接下载；历史版本见 <a href="https://github.com/jackotom/hongguo-drama/releases">Releases 页面</a>，校验文件 <a href="https://pub-92abf9eeec714f3ba82e72b12f1d1bad.r2.dev/v10.0.8/SHA256SUMS.txt">SHA256SUMS.txt</a>。</p>
-  </section>
 
   <section id="faq">
     <h2>安装说明</h2>
@@ -176,7 +151,94 @@ footer .legal a:hover{color:#e63b2e;text-decoration:underline}
 
 <footer>
   <p class="legal">本项目为个人独立维护的非官方桌面客户端，与红果短剧及其运营方无隶属或授权关系，相关名称与商标仅用于说明兼容性。<br>
-  GPL-3.0 开源 · <a href="https://github.com/jackotom/hongguo-drama">GitHub 仓库</a> · <a href="https://github.com/jackotom/hongguo-drama/issues">问题反馈</a></p>
+  GPL-3.0 开源 · <a href="https://github.com/jackotom/hongguo-drama">GitHub 仓库</a> · <a href="https://github.com/jackotom/hongguo-drama/releases">历史版本</a> · <a href="https://pub-92abf9eeec714f3ba82e72b12f1d1bad.r2.dev/v10.0.8/SHA256SUMS.txt">SHA256SUMS.txt</a> · <a href="https://github.com/jackotom/hongguo-drama/issues">问题反馈</a></p>
 </footer>
+
+<!-- step-by-step download picker: chip/version first, then node -->
+<div class="modal" id="picker" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+  <div class="modal-bg" onclick="closePicker()"></div>
+  <div class="modal-card">
+    <button class="modal-close" type="button" aria-label="关闭" onclick="closePicker()">✕</button>
+    <p class="modal-step" id="picker-step"></p>
+    <h3 id="picker-title"></h3>
+    <p class="hint" id="picker-hint"></p>
+    <div id="picker-body"></div>
+    <button class="modal-back" id="picker-back" type="button" onclick="pickerBack()" hidden>← 返回上一步</button>
+  </div>
+</div>
+<script>
+var MIRROR='https://pub-92abf9eeec714f3ba82e72b12f1d1bad.r2.dev/v10.0.8/';
+var GITHUB='https://github.com/jackotom/hongguo-drama/releases/download/v10.0.8/';
+var FLOWS={
+  mac:{title:'下载 macOS 版',step1:'选择你的芯片',hint:'不确定？点屏幕左上角  →「关于本机」查看芯片',
+    options:[
+      {id:'arm64',label:'Apple Silicon',sub:'M1 / M2 / M3 / M4 芯片',file:'Hongguo-10.0.8-mac-arm64.dmg',alt:'hongguo-downloader-10.0.8-mac-arm64.zip',altLabel:'下载 ZIP 版'},
+      {id:'x64',label:'Intel',sub:'Intel 芯片的 Mac',file:'Hongguo-10.0.8-mac-x64.dmg',alt:'hongguo-downloader-10.0.8-mac-x64.zip',altLabel:'下载 ZIP 版'}]},
+  win:{title:'下载 Windows 版',step1:'选择版本',hint:'不确定就选安装版',
+    options:[
+      {id:'setup',label:'安装版',sub:'推荐 · 正常安装到电脑',file:'hongguo-downloader-10.0.8-win-x64-setup.exe'},
+      {id:'exe',label:'便携版 EXE',sub:'免安装 · 下载即用',file:'hongguo-downloader-10.0.8-win-x64.exe'},
+      {id:'zip',label:'便携版 ZIP',sub:'免安装 · 压缩包',file:'hongguo-downloader-10.0.8-win-x64.zip'}]},
+  linux:{title:'下载 Linux 版',step1:null,hint:'',
+    options:[{id:'appimage',label:'AppImage',sub:'Linux x64',file:'hongguo-downloader-10.0.8-linux-x64.AppImage'}]}
+};
+var state={flow:null,choice:null};
+function el(id){return document.getElementById(id)}
+function openPicker(flow){
+  state={flow:flow,choice:null};
+  el('picker').classList.add('open');
+  document.body.style.overflow='hidden';
+  if(FLOWS[flow].step1){renderStep1()}else{state.choice=FLOWS[flow].options[0];renderStep2()}
+}
+function closePicker(){el('picker').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePicker()});
+function optBtn(label,sub,hot,fn){
+  var b=document.createElement('button');b.type='button';b.className='opt'+(hot?' hot':'');
+  b.innerHTML='<b></b><span></span>';b.querySelector('b').textContent=label;b.querySelector('span').textContent=sub;
+  b.onclick=fn;return b;
+}
+function renderStep1(){
+  var f=FLOWS[state.flow];
+  el('picker-step').textContent='第 1 步 / 共 2 步';
+  el('picker-title').textContent=f.step1;
+  el('picker-hint').textContent=f.hint;
+  el('picker-back').hidden=true;
+  var body=el('picker-body');body.innerHTML='';
+  var list=document.createElement('div');list.className='opt-list';
+  f.options.forEach(function(o,i){list.appendChild(optBtn(o.label,o.sub,i===0,function(){state.choice=o;renderStep2()}))});
+  body.appendChild(list);
+}
+function renderStep2(){
+  var f=FLOWS[state.flow],o=state.choice;
+  el('picker-step').textContent=f.step1?'第 2 步 / 共 2 步':'选择下载节点';
+  el('picker-title').textContent='选择下载节点';
+  el('picker-hint').textContent=f.title.replace('下载 ','')+' · '+o.label+'，两个节点文件完全一致';
+  el('picker-back').hidden=!f.step1;
+  var body=el('picker-body');body.innerHTML='';
+  var list=document.createElement('div');list.className='opt-list';
+  list.appendChild(optBtn('镜像节点','速度优先，推荐',true,function(){startDownload(MIRROR,o)}));
+  list.appendChild(optBtn('GitHub 节点','官方发布源',false,function(){startDownload(GITHUB,o)}));
+  body.appendChild(list);
+}
+function pickerBack(){state.choice=null;renderStep1()}
+function startDownload(base,o){
+  el('picker-step').textContent='开始下载';
+  el('picker-title').textContent='正在为你下载';
+  el('picker-hint').textContent=o.file;
+  el('picker-back').hidden=false;
+  var body=el('picker-body');body.innerHTML='';
+  var wrap=document.createElement('div');wrap.className='dl-done';
+  var a=document.createElement('a');a.className='btn btn-mac';a.href=base+o.file;a.textContent='没有自动开始？点这里下载';
+  wrap.appendChild(a);
+  if(o.alt){
+    var p=document.createElement('p');p.className='dl-alt';
+    var alt=document.createElement('a');alt.href=base+o.alt;alt.textContent=o.altLabel;
+    p.appendChild(document.createTextNode('需要压缩包？'));p.appendChild(alt);
+    wrap.appendChild(p);
+  }
+  body.appendChild(wrap);
+  var tmp=document.createElement('a');tmp.href=base+o.file;document.body.appendChild(tmp);tmp.click();tmp.remove();
+}
+</script>
 </body>
 </html>
