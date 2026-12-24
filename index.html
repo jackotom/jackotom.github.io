@@ -54,7 +54,36 @@ a{color:inherit;text-decoration:none}
 
 section{padding:30px 0 10px}
 section h2{font-size:26px;font-weight:700;text-align:center;letter-spacing:-.3px;color:#1d1d1f}
+.sec-sub{margin:12px auto 0;max-width:640px;text-align:center;font-size:14.5px;color:#6e6e73;line-height:1.7}
+/* accelerators */
+.dl-grid{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tool-card{display:flex;flex-direction:column;gap:10px;padding:20px 22px;border-radius:20px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.92);
+  box-shadow:0 8px 26px rgba(120,80,60,.06);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.tool-card:hover{transform:translateY(-2px);border-color:rgba(255,90,60,.32);box-shadow:0 14px 34px rgba(120,80,60,.1)}
+.tool-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tool-name{font-size:16.5px;font-weight:700;color:#1d1d1f;letter-spacing:-.2px}
+.tool-badge{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tool-badge.gh{background:rgba(255,90,60,.1);color:#d63628}
+.tool-badge.free{background:rgba(0,0,0,.055);color:#515154}
+.tool-plats{display:flex;flex-wrap:wrap;gap:6px}
+.tool-plats span{font-size:11.5px;color:#6e6e73;background:rgba(0,0,0,.04);padding:2px 8px;border-radius:7px}
+.tool-desc{font-size:13.5px;color:#6e6e73;line-height:1.65;flex:1}
+.tool-links{margin-top:4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tool-link{display:inline-flex;align-items:center;gap:4px;padding:7px 14px;border-radius:11px;font-size:13px;
+  transition:background .16s ease,color .16s ease}
+.tool-link.primary{font-weight:600;background:rgba(255,90,60,.1);color:#d63628}
+.tool-link.primary:hover{background:linear-gradient(135deg,#ff5a3c,#ff8a5c);color:#fff}
+.tool-link.secondary{font-weight:500;background:rgba(0,0,0,.045);color:#515154}
+.tool-link.secondary:hover{background:rgba(0,0,0,.09);color:#1d1d1f}
+.tool-note{margin-top:16px;padding:14px 18px;border-radius:16px;
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);
+  font-size:13px;color:#6e6e73;line-height:1.7;text-align:center}
+#faq{margin-top:40px}
 @media(max-width:720px){.btn-big{padding:16px 30px;font-size:16.5px}}
+@media(max-width:680px){.dl-grid{grid-template-columns:1fr}}
 /* faq */
 .faq{margin-top:32px;display:flex;flex-direction:column;gap:10px}
 details{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:2px 24px;
@@ -107,9 +136,13 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
 .modal-back:hover{color:#e63b2e}
 .dl-done{margin-top:24px}
 .dl-done .btn{width:100%;padding:17px;font-size:17px}
+.dl-done .dl-copy{margin-top:10px;padding:13px 16px;font-size:14.5px}
 .dl-alt{margin-top:14px;font-size:13.5px;color:#6e6e73}
 .dl-alt a{color:#e63b2e}
 .dl-alt a:hover{text-decoration:underline}
+.dl-tip{margin-top:12px;font-size:13px;color:#6e6e73}
+.dl-tip button{border:none;background:none;font:inherit;color:#e63b2e;cursor:pointer;padding:0}
+.dl-tip button:hover{text-decoration:underline}
 @media(max-width:520px){.modal-card{padding:30px 22px 26px}}
 </style>
 </head>
@@ -126,11 +159,89 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
     <button class="btn btn-big btn-mac" type="button" onclick="openPicker('mac')">下载 macOS 版</button>
     <button class="btn btn-big btn-win" type="button" onclick="openPicker('win')">下载 Windows 版</button>
   </div>
-  <p class="meta">最新版本 v10.2.9 · macOS 13+ / Windows x64 / Linux x64 · 免费开源 · <button type="button" onclick="openPicker('linux')">Linux 版下载</button> · <a href="#faq">安装说明</a></p>
-  <a class="scroll-hint" href="#faq">向下查看安装说明 ↓</a>
+  <p class="meta">最新版本 v10.2.9 · macOS 13+ / Windows x64 / Linux x64 · 免费开源 · <button type="button" onclick="openPicker('linux')">Linux 版下载</button> · <a href="#accelerators">多线程加速下载</a> · <a href="#faq">安装说明</a></p>
+  <a class="scroll-hint" href="#accelerators">下载太慢？查看免费多线程下载器与安装说明 ↓</a>
 </header>
 
 <main class="wrap">
+
+  <section id="accelerators">
+    <h2>下载太慢？试试多线程下载器</h2>
+    <p class="sec-sub">浏览器默认单线程下载容易偏慢或中断。点上方按钮选好安装包后复制直链，粘贴到任意一款免费多线程下载器，即可显著提速并支持断点续传。</p>
+    <div class="dl-grid">
+      <article class="tool-card">
+        <div class="tool-head">
+          <h3 class="tool-name">Motrix</h3>
+          <span class="tool-badge gh">GitHub 开源 · 60k+ ★</span>
+        </div>
+        <div class="tool-plats"><span>macOS</span><span>Windows</span><span>Linux</span></div>
+        <p class="tool-desc">高人气开源全能下载器，基于 Aria2 内核，支持高并发多线程分段与断点续传，界面清爽易用。</p>
+        <div class="tool-links">
+          <a class="tool-link primary" href="https://motrix.app/" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>
+          <a class="tool-link secondary" href="https://github.com/agalwood/Motrix" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        </div>
+      </article>
+      <article class="tool-card">
+        <div class="tool-head">
+          <h3 class="tool-name">Gopeed</h3>
+          <span class="tool-badge gh">GitHub 开源 · 30k+ ★</span>
+        </div>
+        <div class="tool-plats"><span>macOS</span><span>Windows</span><span>Linux</span></div>
+        <p class="tool-desc">Go + Flutter 打造的现代高速下载器，体积轻量、原生多协程并发，支持浏览器扩展自动接管下载。</p>
+        <div class="tool-links">
+          <a class="tool-link primary" href="https://gopeed.com/" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>
+          <a class="tool-link secondary" href="https://github.com/GopeedLab/gopeed" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        </div>
+      </article>
+      <article class="tool-card">
+        <div class="tool-head">
+          <h3 class="tool-name">Ghost Downloader 3</h3>
+          <span class="tool-badge gh">GitHub 开源 · 26k+ ★</span>
+        </div>
+        <div class="tool-plats"><span>macOS</span><span>Windows</span><span>Linux</span></div>
+        <p class="tool-desc">中文体验友好的开源智能多线程下载器，动态分块拉满带宽，免折腾复杂参数、开箱即用。</p>
+        <div class="tool-links">
+          <a class="tool-link primary" href="https://gd.xychr.com/" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>
+          <a class="tool-link secondary" href="https://github.com/XiaoYouChR/Ghost-Downloader-3" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        </div>
+      </article>
+      <article class="tool-card">
+        <div class="tool-head">
+          <h3 class="tool-name">AB Download Manager</h3>
+          <span class="tool-badge gh">GitHub 开源 · 20k+ ★</span>
+        </div>
+        <div class="tool-plats"><span>macOS</span><span>Windows</span><span>Linux</span></div>
+        <p class="tool-desc">现代高颜值免费开源下载器，定位免费替代 IDM，支持多线程加速、任务队列与浏览器扩展接管。</p>
+        <div class="tool-links">
+          <a class="tool-link primary" href="https://abdownloadmanager.com/" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>
+          <a class="tool-link secondary" href="https://github.com/amir1376/ab-download-manager" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+        </div>
+      </article>
+      <article class="tool-card">
+        <div class="tool-head">
+          <h3 class="tool-name">NDM（Neat Download Manager）</h3>
+          <span class="tool-badge free">免费轻量</span>
+        </div>
+        <div class="tool-plats"><span>macOS</span><span>Windows</span></div>
+        <p class="tool-desc">体积极小的主流免费多线程下载工具，采用动态分段提速算法，操作习惯与 IDM 最接近。</p>
+        <div class="tool-links">
+          <a class="tool-link primary" href="https://www.neatdownloadmanager.com/" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>
+        </div>
+      </article>
+      <article class="tool-card">
+        <div class="tool-head">
+          <h3 class="tool-name">FDM（Free Download Manager）</h3>
+          <span class="tool-badge free">免费主流</span>
+        </div>
+        <div class="tool-plats"><span>macOS</span><span>Windows</span><span>Linux</span></div>
+        <p class="tool-desc">老牌稳定的跨平台免费多线程下载器，支持断点续传、智能限速以及主流浏览器一键接管。</p>
+        <div class="tool-links">
+          <a class="tool-link primary" href="https://www.freedownloadmanager.org/" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>
+        </div>
+      </article>
+    </div>
+    <p class="tool-note">使用方式：点上方按钮选好系统与节点后，点击「复制下载链接」粘贴到下载器新建任务即可，或安装对应浏览器扩展自动接管。<br>以上均为第三方免费软件，请认准官网或官方 GitHub 仓库下载，切勿从不明下载站获取。</p>
+  </section>
 
   <section id="faq">
     <h2>安装说明</h2>
@@ -194,7 +305,29 @@ function openPicker(flow){
   document.body.style.overflow='hidden';
   if(FLOWS[flow].step1){renderStep1()}else{state.choice=FLOWS[flow].options[0];renderStep2()}
 }
-function closePicker(){el('picker').classList.remove('open');document.body.style.overflow=''}
+var copyTimer=null;
+function closePicker(){clearTimeout(copyTimer);el('picker').classList.remove('open');document.body.style.overflow=''}
+function fallbackCopy(text){
+  try{
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+    ta.select();var ok=document.execCommand('copy');ta.remove();return !!ok;
+  }catch(_){return false}
+}
+function copyUrl(url,btn){
+  var done=function(ok){
+    clearTimeout(copyTimer);
+    btn.textContent=ok?'已复制下载链接，粘进下载器即可 ✓':'复制失败，请右键上方按钮复制链接';
+    copyTimer=setTimeout(function(){btn.textContent='复制下载链接（多线程下载器提速）'},2600);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){done(true)},function(){done(fallbackCopy(url))});
+  }else{done(fallbackCopy(url))}
+}
+function jumpAccelerators(){
+  closePicker();
+  var t=el('accelerators');if(t)t.scrollIntoView({behavior:'smooth'});
+}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePicker()});
 function optBtn(label,sub,hot,fn){
   var b=document.createElement('button');b.type='button';b.className='opt'+(hot?' hot':'');
@@ -234,12 +367,21 @@ function startDownload(base,o){
   var wrap=document.createElement('div');wrap.className='dl-done';
   var a=document.createElement('a');a.className='btn btn-mac';a.href=base+o.file;a.textContent='没有自动开始？点这里下载';
   wrap.appendChild(a);
+  var cp=document.createElement('button');cp.type='button';cp.className='btn btn-win dl-copy';
+  cp.textContent='复制下载链接（多线程下载器提速）';
+  cp.onclick=function(){copyUrl(base+o.file,cp)};
+  wrap.appendChild(cp);
   if(o.alt){
     var p=document.createElement('p');p.className='dl-alt';
     var alt=document.createElement('a');alt.href=base+o.alt;alt.textContent=o.altLabel;
     p.appendChild(document.createTextNode('需要压缩包？'));p.appendChild(alt);
     wrap.appendChild(p);
   }
+  var tip=document.createElement('p');tip.className='dl-tip';
+  var tipBtn=document.createElement('button');tipBtn.type='button';tipBtn.textContent='下载太慢？查看免费多线程下载器 ↓';
+  tipBtn.onclick=jumpAccelerators;
+  tip.appendChild(tipBtn);
+  wrap.appendChild(tip);
   body.appendChild(wrap);
   var tmp=document.createElement('a');tmp.href=base+o.file;document.body.appendChild(tmp);tmp.click();tmp.remove();
 }
