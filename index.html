@@ -90,6 +90,12 @@ section h2{font-size:26px;font-weight:700;text-align:center;letter-spacing:-.3px
 .strat-dot{width:8px;height:8px;border-radius:50%;background:#9ca3af;flex:0 0 auto}
 .strat-dot.live{background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
 .strat-dot.fallback{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+.strat-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.strat-search{border:1px solid rgba(0,0,0,.09);background:rgba(255,255,255,.9);color:#1d1d1f;
+  padding:6px 12px;border-radius:11px;font:inherit;font-size:12.5px;width:210px;outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+.strat-search:focus{border-color:rgba(255,90,60,.48);box-shadow:0 0 0 3px rgba(255,90,60,.12);background:#fff}
+.strat-search[hidden]{display:none}
 .strat-refresh{border:1px solid rgba(0,0,0,.09);background:rgba(255,255,255,.88);color:#1d1d1f;
   padding:7px 14px;border-radius:11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
   transition:border-color .15s ease,color .15s ease,background .15s ease}
@@ -103,19 +109,40 @@ section h2{font-size:26px;font-weight:700;text-align:center;letter-spacing:-.3px
 .strat-card:hover{transform:translateY(-2px);border-color:rgba(255,90,60,.32);box-shadow:0 14px 34px rgba(120,80,60,.1)}
 .strat-card.is-official{grid-column:1 / -1;border-color:rgba(255,90,60,.28);
   background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,244,240,.84))}
+.strat-desc-muted{font-size:12.5px;color:#86868b}
 .strat-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .strat-meta span{font-size:11.5px;color:#6e6e73;background:rgba(0,0,0,.045);padding:2px 8px;border-radius:7px}
 .strat-meta code{font-size:11.5px;padding:2px 8px;border-radius:7px;background:rgba(0,0,0,.045);color:#515154}
+.strat-diff{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-radius:12px;
+  background:rgba(0,0,0,.028);border:1px solid rgba(0,0,0,.045)}
+.strat-diff-label{font-size:11px;font-weight:600;color:#6e6e73}
+.strat-diff-chip{font-size:11px;padding:2px 7px;border-radius:7px;line-height:1.45;word-break:break-word}
+.strat-diff-chip.is-changed{background:rgba(245,158,11,.14);color:#9a5b00}
+.strat-diff-chip.is-added{background:rgba(22,163,74,.12);color:#15803d}
+.strat-diff-chip.is-removed{background:rgba(107,114,128,.12);color:#515154}
 .strat-routes{display:flex;flex-wrap:wrap;gap:6px}
 .strat-route-chip{font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   padding:2px 8px;border-radius:999px;background:rgba(255,90,60,.08);color:#c23b2b}
+details.strat-detail{background:rgba(0,0,0,.025);border:1px solid rgba(0,0,0,.055);border-radius:12px;
+  padding:0 12px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+details.strat-detail summary{padding:8px 0;font-size:12px;font-weight:600;color:#515154}
+details.strat-detail summary::after{font-size:15px}
+details.strat-detail[open] summary{color:#d63628}
+.strat-detail-list{padding:2px 0 10px;display:flex;flex-direction:column;gap:6px}
+.strat-detail-item{padding:7px 9px;border-radius:9px;background:rgba(255,255,255,.8);
+  border:1px solid rgba(0,0,0,.05);font-size:11.5px;line-height:1.55;color:#515154;word-break:break-all}
+.strat-detail-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.strat-detail-head code{font-size:11.5px;padding:1px 6px;border-radius:6px;background:rgba(255,90,60,.09);color:#c23b2b}
+.strat-detail-kv{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#6e6e73;margin-top:3px}
+.strat-more-wrap{margin-top:14px;text-align:center}
+.strat-more-wrap[hidden]{display:none}
 .strat-empty{grid-column:1 / -1;padding:22px 24px;border-radius:20px;text-align:center;
   background:rgba(255,255,255,.64);border:1px dashed rgba(0,0,0,.12);font-size:13.5px;color:#6e6e73;line-height:1.75}
 .strat-empty strong{display:block;color:#1d1d1f;font-size:14.5px;margin-bottom:4px}
 button.tool-link{border:none;cursor:pointer;font-family:inherit}
 #faq{margin-top:40px}
 @media(max-width:720px){.btn-big{padding:16px 30px;font-size:16.5px}}
-@media(max-width:680px){.dl-grid,.strat-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.dl-grid,.strat-grid{grid-template-columns:1fr}.strat-actions{width:100%}.strat-search{flex:1;width:auto;min-width:0}}
 /* faq */
 .faq{margin-top:32px;display:flex;flex-direction:column;gap:10px}
 details{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:2px 24px;
@@ -237,11 +264,15 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
         <span class="strat-dot" id="strat-dot" aria-hidden="true"></span>
         <span id="strat-status-text">正在加载最新取源策略…</span>
       </div>
-      <button type="button" class="strat-refresh" id="strat-refresh-btn" onclick="loadStrategies(true)">刷新列表</button>
+      <div class="strat-actions">
+        <input type="search" class="strat-search" id="strat-search" placeholder="筛选名称、路由、指纹…" aria-label="筛选社区策略" hidden oninput="onStrategySearch(this.value)">
+        <button type="button" class="strat-refresh" id="strat-refresh-btn" onclick="loadStrategies(true)">刷新列表</button>
+      </div>
     </div>
     <div class="strat-grid" id="strat-grid" aria-live="polite">
       <div class="strat-empty"><strong>正在同步取源策略…</strong>稍候即可查看官方策略包与社区分享策略。</div>
     </div>
+    <div class="strat-more-wrap" id="strat-more-wrap" hidden></div>
     <p class="tool-note">如何分享策略：在桌面端打开「播放诊断 → 自动获取播放源 → 自定义策略 / AI 自检修复 → 上传策略」，通过沙盒试播与去重校验后即可实时发布到这里（绝不含账号、Cookie、代理密码或设备标识）。</p>
   </section>
 
@@ -396,13 +427,17 @@ var OFFICIAL_FALLBACK_URLS=[
   'https://cdn.jsdelivr.net/gh/jackotom/hongguo-drama@main/source-packs/hongguo-playback.payload.json',
   'https://raw.githubusercontent.com/jackotom/hongguo-drama/main/source-packs/hongguo-playback.payload.json'
 ];
+var STRAT_PAGE_SIZE=6;
+var stratState={official:null,items:[],apiLive:false,query:'',expanded:false};
 function toBase64Url(str){
   var bytes=new TextEncoder().encode(str),bin='';
   for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
   return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
-function buildImportHref(routes,label,id){
-  var payload=toBase64Url(JSON.stringify({routes:routes||[]}));
+function buildImportHref(routes,label,id,summary){
+  var body={routes:routes||[]};
+  if(summary)body.summary=summary;
+  var payload=toBase64Url(JSON.stringify(body));
   var q=[];
   if(id)q.push('id='+encodeURIComponent(id));
   if(label)q.push('name='+encodeURIComponent(label));
@@ -422,6 +457,89 @@ function formatDateText(iso){
   if(!iso)return '';
   try{var d=new Date(iso);return isNaN(d.getTime())?'':d.toLocaleString('zh-CN',{hour12:false})}catch(_){return ''}
 }
+function canonVal(v){
+  if(Array.isArray(v))return '['+v.map(canonVal).join(',')+']';
+  if(v&&typeof v==='object'){
+    return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+canonVal(v[k])}).join(',')+'}';
+  }
+  return JSON.stringify(v);
+}
+function routeOrderNum(r){return r&&r.order!=null?Number(r.order):100}
+function shortHost(raw){
+  try{
+    var u=new URL(raw);
+    var p=u.pathname.replace(/\/+$/,'');
+    return u.hostname+(p.length>32?'/…'+p.slice(-28):p);
+  }catch(_){return String(raw||'').slice(0,36)}
+}
+function diffRoutesVsOfficial(officialRoutes,routes){
+  if(!Array.isArray(officialRoutes)||!officialRoutes.length||!Array.isArray(routes))return [];
+  var offMap={},candMap={},diffs=[];
+  officialRoutes.forEach(function(r){if(r&&r.id)offMap[r.id]=r});
+  routes.forEach(function(r){if(r&&r.id)candMap[r.id]=r});
+  routes.slice().sort(function(a,b){return routeOrderNum(a)-routeOrderNum(b)}).forEach(function(r){
+    if(!r||!r.id)return;
+    var off=offMap[r.id];
+    if(!off){
+      var addInfo=(r.auth||'v5')+(r.field21!=null?', field21='+r.field21:'');
+      diffs.push({type:'added',text:'新增 '+r.id+'（'+addInfo+'）'});
+      return;
+    }
+    var changes=[];
+    if((off.enabled!==false)!==(r.enabled!==false))changes.push(r.enabled===false?'已禁用':'重新启用');
+    var oOrd=Number(off.order==null?100:off.order),rOrd=Number(r.order==null?100:r.order);
+    if(oOrd!==rOrd)changes.push('顺序 '+oOrd+'→'+rOrd);
+    var oAuth=String(off.auth||'v5'),rAuth=String(r.auth||'v5');
+    if(oAuth!==rAuth)changes.push('签名 '+oAuth+'→'+rAuth);
+    var oF21=off.field21==null?null:Number(off.field21),rF21=r.field21==null?null:Number(r.field21);
+    if(oF21!==rF21){
+      changes.push(rF21!=null?('field21 '+(oF21!=null?oF21+'→':'=')+rF21):'移除 field21');
+    }
+    if((off.url||'')!==(r.url||''))changes.push(r.url?('地址 '+shortHost(r.url)):'默认地址');
+    if(canonVal(off.values||{})!==canonVal(r.values||{}))changes.push('查询参数变更');
+    if(canonVal(off.body||{})!==canonVal(r.body||{}))changes.push('请求体变更');
+    if(canonVal(off.headers||{})!==canonVal(r.headers||{}))changes.push('请求头变更');
+    if(changes.length)diffs.push({type:'changed',text:r.id+'：'+changes.join(' · ')});
+  });
+  var removedIds=officialRoutes.slice().sort(function(a,b){return routeOrderNum(a)-routeOrderNum(b)})
+    .filter(function(r){return r&&r.id&&!candMap[r.id]}).map(function(r){return r.id});
+  if(removedIds.length>0&&removedIds.length<=2){
+    diffs.push({type:'removed',text:'移除 '+removedIds.join('、')});
+  }else if(removedIds.length>=3){
+    diffs.push({type:'removed',text:'精简保留 '+routes.length+'/'+officialRoutes.length+' 条路由（省去 '+removedIds.length+' 条）'});
+  }
+  return diffs;
+}
+function buildRouteDetailsEl(routes){
+  var det=document.createElement('details');det.className='strat-detail';
+  var sum=document.createElement('summary');sum.textContent='查看路由参数详情（'+routes.length+' 条）';
+  det.appendChild(sum);
+  var list=document.createElement('div');list.className='strat-detail-list';
+  routes.slice().sort(function(a,b){return routeOrderNum(a)-routeOrderNum(b)}).forEach(function(r){
+    var row=document.createElement('div');row.className='strat-detail-item';
+    var hd=document.createElement('div');hd.className='strat-detail-head';
+    var idEl=document.createElement('code');idEl.textContent=r.id;hd.appendChild(idEl);
+    var parts=['order='+(r.order==null?100:r.order),'auth='+(r.auth||'v5')];
+    if(r.field21!=null)parts.push('field21='+r.field21);
+    if(r.enabled===false)parts.push('已禁用');
+    var info=document.createElement('span');info.textContent=parts.join(' · ');hd.appendChild(info);
+    row.appendChild(hd);
+    if(r.url){
+      var uEl=document.createElement('div');uEl.className='strat-detail-kv';uEl.textContent='url: '+r.url;
+      row.appendChild(uEl);
+    }
+    ['values','body','headers'].forEach(function(k){
+      if(r[k]&&typeof r[k]==='object'&&Object.keys(r[k]).length){
+        var kv=document.createElement('div');kv.className='strat-detail-kv';
+        kv.textContent=k+': '+JSON.stringify(r[k]);
+        row.appendChild(kv);
+      }
+    });
+    list.appendChild(row);
+  });
+  det.appendChild(list);
+  return det;
+}
 function renderStrategyCard(opts){
   var card=document.createElement('article');
   card.className='strat-card'+(opts.isOfficial?' is-official':'');
@@ -439,23 +557,39 @@ function renderStrategyCard(opts){
 
   if(opts.desc){
     var desc=document.createElement('p');desc.className='tool-desc';desc.textContent=opts.desc;card.appendChild(desc);
+  }else if(opts.fallbackDesc){
+    var fdesc=document.createElement('p');fdesc.className='tool-desc strat-desc-muted';fdesc.textContent=opts.fallbackDesc;card.appendChild(fdesc);
+  }
+  if(Array.isArray(opts.diffs)&&opts.diffs.length){
+    var dbox=document.createElement('div');dbox.className='strat-diff';
+    var dlbl=document.createElement('span');dlbl.className='strat-diff-label';dlbl.textContent='相对官方改动';
+    dbox.appendChild(dlbl);
+    opts.diffs.forEach(function(d){
+      var dc=document.createElement('span');dc.className='strat-diff-chip is-'+d.type;dc.textContent=d.text;
+      dbox.appendChild(dc);
+    });
+    card.appendChild(dbox);
   }
   if(routes.length){
     var rbox=document.createElement('div');rbox.className='strat-routes';
-    routes.slice().sort(function(a,b){return Number(a.order||100)-Number(b.order||100)}).forEach(function(r){
+    routes.slice().sort(function(a,b){return routeOrderNum(a)-routeOrderNum(b)}).forEach(function(r){
       var chip=document.createElement('span');chip.className='strat-route-chip';
       chip.textContent=r.id+(r.auth?' · '+r.auth:'')+(r.enabled===false?' (禁用)':'');
       rbox.appendChild(chip);
     });
     card.appendChild(rbox);
+    card.appendChild(buildRouteDetailsEl(routes));
   }
 
   var links=document.createElement('div');links.className='tool-links';
   if(routes.length){
     var imp=document.createElement('a');imp.className='tool-link primary';
-    imp.href=buildImportHref(routes,opts.title,opts.id||'');imp.textContent='一键导入软件 ↗';
+    imp.href=buildImportHref(routes,opts.title,opts.id||'',opts.copySummary||'');imp.textContent='一键导入软件 ↗';
     links.appendChild(imp);
-    var jsonStr=JSON.stringify({format:1,label:opts.title,summary:opts.desc||'',routes:routes},null,2);
+    var jsonObj={format:1,label:opts.title};
+    if(opts.copySummary)jsonObj.summary=opts.copySummary;
+    jsonObj.routes=routes;
+    var jsonStr=JSON.stringify(jsonObj,null,2);
     var cp=document.createElement('button');cp.type='button';cp.className='tool-link secondary';
     cp.textContent='复制策略 JSON';
     cp.onclick=function(){copyPlainText(jsonStr,cp,'复制策略 JSON')};
@@ -468,6 +602,115 @@ function renderStrategyCard(opts){
   }
   card.appendChild(links);
   return card;
+}
+function matchesStrategyQuery(item,q){
+  if(!q)return true;
+  var vm=item.verifiedMeta||{};
+  var hay=[item.label,item.summary,item.id,item.shortFingerprint,item.fingerprint,vm.matchedRoute,vm.quality,vm.codec];
+  if(Array.isArray(item.routes)){
+    item.routes.forEach(function(r){
+      if(!r)return;
+      hay.push(r.id,r.auth,r.url,r.field21!=null?('field21='+r.field21):'');
+    });
+  }
+  return hay.filter(Boolean).join(' ').toLowerCase().indexOf(q)!==-1;
+}
+function onStrategySearch(val){
+  stratState.query=String(val||'');
+  renderStrategySection();
+}
+function toggleStrategyExpand(){
+  stratState.expanded=!stratState.expanded;
+  renderStrategySection();
+}
+function renderStrategySection(){
+  var grid=el('strat-grid'),dot=el('strat-dot'),statusEl=el('strat-status-text'),
+    searchEl=el('strat-search'),moreWrap=el('strat-more-wrap');
+  if(!grid)return;
+  var official=stratState.official,items=stratState.items,apiLive=stratState.apiLive;
+  if(searchEl){
+    searchEl.hidden=items.length===0;
+    if(items.length===0&&stratState.query){stratState.query='';searchEl.value=''}
+  }
+  var q=stratState.query.trim().toLowerCase();
+  var filtered=q?items.filter(function(it){return matchesStrategyQuery(it,q)}):items;
+  var visible=stratState.expanded?filtered:filtered.slice(0,STRAT_PAGE_SIZE);
+
+  grid.innerHTML='';
+  if(official&&Array.isArray(official.routes)&&official.routes.length){
+    var revLabel=official.revision?'官方签名策略包 v'+official.revision:'官方签名策略包';
+    grid.appendChild(renderStrategyCard({
+      isOfficial:true,
+      title:revLabel,
+      badge:'官方签名 · 自动同步',
+      routes:official.routes,
+      shortFingerprint:official.shortFingerprint||'',
+      timeText:official.issuedAt?'发布于 '+formatDateText(official.issuedAt):'',
+      desc:'软件默认内置并每 6 小时自动校验更新的官方签名取源策略；如本地被改乱可随时在软件内一键还原。',
+      copySummary:'',
+      extraHref:'https://github.com/jackotom/hongguo-drama/tree/main/source-packs',
+      extraLabel:'查看策略源码 ↗'
+    }));
+  }
+  if(visible.length){
+    visible.forEach(function(item){
+      var vm=item.verifiedMeta||{};
+      var vmParts=[vm.matchedRoute,vm.quality,vm.codec?String(vm.codec).toUpperCase():''].filter(Boolean);
+      var badgeText=vmParts.length?('社区实测 · '+vmParts.join(' · ')):'社区实时分享';
+      var cardTitle=item.label||item.summary||'社区取源策略';
+      var userSummary=(item.summary&&item.summary!==cardTitle)?item.summary:'';
+      var diffs=official&&Array.isArray(official.routes)?diffRoutesVsOfficial(official.routes,item.routes||[]):[];
+      grid.appendChild(renderStrategyCard({
+        isOfficial:false,
+        id:item.id||'',
+        title:cardTitle,
+        badge:badgeText,
+        routes:item.routes||[],
+        shortFingerprint:item.shortFingerprint||(item.fingerprint?String(item.fingerprint).slice(0,12):''),
+        timeText:item.createdAt?formatDateText(item.createdAt):'',
+        desc:userSummary,
+        fallbackDesc:'通过本机沙盒试播上传的脱敏路由规则，导入软件后仍会在本机二次试播验证。',
+        copySummary:userSummary,
+        diffs:diffs
+      }));
+    });
+  }else if(items.length&&q){
+    var noMatch=document.createElement('div');noMatch.className='strat-empty';
+    var nmTitle=document.createElement('strong');nmTitle.textContent='没有匹配的社区策略';
+    noMatch.appendChild(nmTitle);
+    noMatch.appendChild(document.createTextNode('未找到包含「'+stratState.query.trim()+'」的策略，试试换个关键词或清空筛选框。'));
+    grid.appendChild(noMatch);
+  }else{
+    var empty=document.createElement('div');empty.className='strat-empty';
+    var st=document.createElement('strong');
+    st.textContent=apiLive?'暂时还没有社区上传策略':'社区实时接口待部署（官方策略包已可用）';
+    empty.appendChild(st);
+    empty.appendChild(document.createTextNode(apiLive
+      ?'欢迎在桌面端「播放诊断 → 自定义策略 / AI 自检修复 → 上传策略」分享你的实测方案，提交后这里会秒级实时展示。'
+      :'Cloudflare Worker 绑定 /api/strategies 路由后，用户在桌面端上传的脱敏策略会在这里秒级实时刷新显示。'));
+    grid.appendChild(empty);
+  }
+  if(moreWrap){
+    moreWrap.innerHTML='';
+    if(filtered.length>STRAT_PAGE_SIZE){
+      var moreBtn=document.createElement('button');moreBtn.type='button';moreBtn.className='strat-refresh';
+      moreBtn.textContent=stratState.expanded
+        ?('收起列表（仅显示最新 '+STRAT_PAGE_SIZE+' 条）')
+        :('展开其余 '+(filtered.length-STRAT_PAGE_SIZE)+' 条社区策略（共 '+filtered.length+' 条）');
+      moreBtn.onclick=toggleStrategyExpand;
+      moreWrap.appendChild(moreBtn);
+      moreWrap.hidden=false;
+    }else{
+      moreWrap.hidden=true;
+    }
+  }
+  if(dot)dot.className='strat-dot '+(apiLive?'live':'fallback');
+  if(statusEl){
+    var countText=q?('匹配 '+filtered.length+' / '+items.length+' 条社区策略'):(items.length+' 条社区策略');
+    statusEl.textContent=apiLive
+      ?('官网实时策略库已连接 · '+countText+(official&&official.revision?' · 官方包 v'+official.revision:''))
+      :('已同步官方策略包'+(official&&official.revision?' v'+official.revision:'')+' · 社区实时上传接口待绑定 Cloudflare Worker');
+  }
 }
 async function fetchOfficialFallback(){
   for(var i=0;i<OFFICIAL_FALLBACK_URLS.length;i++){
@@ -484,7 +727,7 @@ async function fetchOfficialFallback(){
   return null;
 }
 async function loadStrategies(manual){
-  var grid=el('strat-grid'),dot=el('strat-dot'),statusEl=el('strat-status-text'),btn=el('strat-refresh-btn');
+  var grid=el('strat-grid'),btn=el('strat-refresh-btn');
   if(!grid)return;
   if(btn){btn.disabled=true;btn.textContent=manual?'刷新中…':'加载中…'}
   var official=null,items=[],apiLive=false;
@@ -503,53 +746,10 @@ async function loadStrategies(manual){
     }catch(_){}
   }
   if(!official)official=await fetchOfficialFallback();
-
-  grid.innerHTML='';
-  if(official&&Array.isArray(official.routes)&&official.routes.length){
-    var revLabel=official.revision?'官方签名策略包 v'+official.revision:'官方签名策略包';
-    grid.appendChild(renderStrategyCard({
-      isOfficial:true,
-      title:revLabel,
-      badge:'官方签名 · 自动同步',
-      routes:official.routes,
-      shortFingerprint:official.shortFingerprint||'',
-      timeText:official.issuedAt?'发布于 '+formatDateText(official.issuedAt):'',
-      desc:'软件默认内置并每 6 小时自动校验更新的官方签名取源策略；如本地被改乱可随时在软件内一键还原。',
-      extraHref:'https://github.com/jackotom/hongguo-drama/tree/main/source-packs',
-      extraLabel:'查看策略源码 ↗'
-    }));
-  }
-  if(items.length){
-    items.forEach(function(item){
-      var vm=item.verifiedMeta||{};
-      var badgeText=vm.matchedRoute?('社区实测 · '+vm.matchedRoute+(vm.quality?' · '+vm.quality:'')):'社区实时分享';
-      grid.appendChild(renderStrategyCard({
-        isOfficial:false,
-        id:item.id||'',
-        title:item.summary||item.label||'社区取源策略',
-        badge:badgeText,
-        routes:item.routes||[],
-        shortFingerprint:item.shortFingerprint||(item.fingerprint?String(item.fingerprint).slice(0,12):''),
-        timeText:item.createdAt?formatDateText(item.createdAt):'',
-        desc:'社区用户通过沙盒实测上传的脱敏路由规则；点击「一键导入软件」或复制 JSON 粘贴至桌面端即可沙盒验证启用。'
-      }));
-    });
-  }else{
-    var empty=document.createElement('div');empty.className='strat-empty';
-    var st=document.createElement('strong');
-    st.textContent=apiLive?'暂时还没有社区上传策略':'社区实时接口待部署（官方策略包已可用）';
-    empty.appendChild(st);
-    empty.appendChild(document.createTextNode(apiLive
-      ?'欢迎在桌面端「播放诊断 → 自定义策略 / AI 自检修复 → 上传策略」分享你的实测方案，提交后这里会秒级实时展示。'
-      :'Cloudflare Worker 绑定 /api/strategies 路由后，用户在桌面端上传的脱敏策略会在这里秒级实时刷新显示。'));
-    grid.appendChild(empty);
-  }
-  if(dot)dot.className='strat-dot '+(apiLive?'live':'fallback');
-  if(statusEl){
-    statusEl.textContent=apiLive
-      ?('官网实时策略库已连接 · '+items.length+' 条社区策略'+(official&&official.revision?' · 官方包 v'+official.revision:''))
-      :('已同步官方策略包'+(official&&official.revision?' v'+official.revision:'')+' · 社区实时上传接口待绑定 Cloudflare Worker');
-  }
+  stratState.official=official;
+  stratState.items=items;
+  stratState.apiLive=apiLive;
+  renderStrategySection();
   if(btn){btn.disabled=false;btn.textContent='刷新列表'}
 }
 loadStrategies(false);
