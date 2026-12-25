@@ -81,9 +81,41 @@ section h2{font-size:26px;font-weight:700;text-align:center;letter-spacing:-.3px
 .tool-note{margin-top:16px;padding:14px 18px;border-radius:16px;
   background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);
   font-size:13px;color:#6e6e73;line-height:1.7;text-align:center}
+/* strategy hub */
+#strategies{margin-top:40px}
+.strat-bar{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 18px;border-radius:16px;background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.92);
+  box-shadow:0 8px 24px rgba(120,80,60,.05);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.strat-status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#515154}
+.strat-dot{width:8px;height:8px;border-radius:50%;background:#9ca3af;flex:0 0 auto}
+.strat-dot.live{background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
+.strat-dot.fallback{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+.strat-refresh{border:1px solid rgba(0,0,0,.09);background:rgba(255,255,255,.88);color:#1d1d1f;
+  padding:7px 14px;border-radius:11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+  transition:border-color .15s ease,color .15s ease,background .15s ease}
+.strat-refresh:hover:not(:disabled){border-color:rgba(255,90,60,.45);color:#d63628;background:#fff}
+.strat-refresh:disabled{opacity:.55;cursor:wait}
+.strat-grid{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.strat-card{display:flex;flex-direction:column;gap:10px;padding:20px 22px;border-radius:20px;
+  background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.94);
+  box-shadow:0 8px 26px rgba(120,80,60,.06);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.strat-card:hover{transform:translateY(-2px);border-color:rgba(255,90,60,.32);box-shadow:0 14px 34px rgba(120,80,60,.1)}
+.strat-card.is-official{grid-column:1 / -1;border-color:rgba(255,90,60,.28);
+  background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,244,240,.84))}
+.strat-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.strat-meta span{font-size:11.5px;color:#6e6e73;background:rgba(0,0,0,.045);padding:2px 8px;border-radius:7px}
+.strat-meta code{font-size:11.5px;padding:2px 8px;border-radius:7px;background:rgba(0,0,0,.045);color:#515154}
+.strat-routes{display:flex;flex-wrap:wrap;gap:6px}
+.strat-route-chip{font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  padding:2px 8px;border-radius:999px;background:rgba(255,90,60,.08);color:#c23b2b}
+.strat-empty{grid-column:1 / -1;padding:22px 24px;border-radius:20px;text-align:center;
+  background:rgba(255,255,255,.64);border:1px dashed rgba(0,0,0,.12);font-size:13.5px;color:#6e6e73;line-height:1.75}
+.strat-empty strong{display:block;color:#1d1d1f;font-size:14.5px;margin-bottom:4px}
+button.tool-link{border:none;cursor:pointer;font-family:inherit}
 #faq{margin-top:40px}
 @media(max-width:720px){.btn-big{padding:16px 30px;font-size:16.5px}}
-@media(max-width:680px){.dl-grid{grid-template-columns:1fr}}
+@media(max-width:680px){.dl-grid,.strat-grid{grid-template-columns:1fr}}
 /* faq */
 .faq{margin-top:32px;display:flex;flex-direction:column;gap:10px}
 details{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:2px 24px;
@@ -159,8 +191,8 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
     <button class="btn btn-big btn-mac" type="button" onclick="openPicker('mac')">下载 macOS 版</button>
     <button class="btn btn-big btn-win" type="button" onclick="openPicker('win')">下载 Windows 版</button>
   </div>
-  <p class="meta">最新版本 v10.3 · macOS 13+ / Windows x64 / Linux x64 · 免费开源 · <button type="button" onclick="openPicker('linux')">Linux 版下载</button> · <a href="#accelerators">多线程加速下载</a> · <a href="#faq">安装说明</a></p>
-  <a class="scroll-hint" href="#accelerators">下载太慢？查看免费多线程下载器与安装说明 ↓</a>
+  <p class="meta">最新版本 v10.3 · macOS 13+ / Windows x64 / Linux x64 · 免费开源 · <button type="button" onclick="openPicker('linux')">Linux 版下载</button> · <a href="#accelerators">多线程加速下载</a> · <a href="#strategies">取源策略中心</a> · <a href="#faq">安装说明</a></p>
+  <a class="scroll-hint" href="#accelerators">下载加速、取源策略中心与安装说明 ↓</a>
 </header>
 
 <main class="wrap">
@@ -193,54 +225,24 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
           <a class="tool-link secondary" href="https://github.com/GopeedLab/gopeed" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
         </div>
       </article>
-      <article class="tool-card">
-        <div class="tool-head">
-          <h3 class="tool-name">Ghost Downloader 3</h3>
-          <span class="tool-badge gh">GitHub 开源 · 26k+ ★</span>
-        </div>
-        <div class="tool-plats"><span>macOS</span><span>Windows</span><span>Linux</span></div>
-        <p class="tool-desc">中文体验友好的开源智能多线程下载器，动态分块拉满带宽，免折腾复杂参数、开箱即用。</p>
-        <div class="tool-links">
-          <a class="tool-link primary" href="https://gd.xychr.com/" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>
-          <a class="tool-link secondary" href="https://github.com/XiaoYouChR/Ghost-Downloader-3" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-        </div>
-      </article>
-      <article class="tool-card">
-        <div class="tool-head">
-          <h3 class="tool-name">AB Download Manager</h3>
-          <span class="tool-badge gh">GitHub 开源 · 20k+ ★</span>
-        </div>
-        <div class="tool-plats"><span>macOS</span><span>Windows</span><span>Linux</span></div>
-        <p class="tool-desc">现代高颜值免费开源下载器，定位免费替代 IDM，支持多线程加速、任务队列与浏览器扩展接管。</p>
-        <div class="tool-links">
-          <a class="tool-link primary" href="https://abdownloadmanager.com/" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>
-          <a class="tool-link secondary" href="https://github.com/amir1376/ab-download-manager" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-        </div>
-      </article>
-      <article class="tool-card">
-        <div class="tool-head">
-          <h3 class="tool-name">NDM（Neat Download Manager）</h3>
-          <span class="tool-badge free">免费轻量</span>
-        </div>
-        <div class="tool-plats"><span>macOS</span><span>Windows</span></div>
-        <p class="tool-desc">体积极小的主流免费多线程下载工具，采用动态分段提速算法，操作习惯与 IDM 最接近。</p>
-        <div class="tool-links">
-          <a class="tool-link primary" href="https://www.neatdownloadmanager.com/" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>
-        </div>
-      </article>
-      <article class="tool-card">
-        <div class="tool-head">
-          <h3 class="tool-name">FDM（Free Download Manager）</h3>
-          <span class="tool-badge free">免费主流</span>
-        </div>
-        <div class="tool-plats"><span>macOS</span><span>Windows</span><span>Linux</span></div>
-        <p class="tool-desc">老牌稳定的跨平台免费多线程下载器，支持断点续传、智能限速以及主流浏览器一键接管。</p>
-        <div class="tool-links">
-          <a class="tool-link primary" href="https://www.freedownloadmanager.org/" target="_blank" rel="noopener noreferrer">访问官网 ↗</a>
-        </div>
-      </article>
     </div>
     <p class="tool-note">使用方式：点上方按钮选好系统与节点后，点击「复制下载链接」粘贴到下载器新建任务即可，或安装对应浏览器扩展自动接管。<br>以上均为第三方免费软件，请认准官网或官方 GitHub 仓库下载，切勿从不明下载站获取。</p>
+  </section>
+
+  <section id="strategies">
+    <h2>取源策略中心</h2>
+    <p class="sec-sub">播放或取流异常时，可在此查看最新官方策略包或社区分享的脱敏取源策略。所有导入策略在桌面端都会经过白名单校验与本机内存沙盒试播，验证通过后才允许启用。</p>
+    <div class="strat-bar">
+      <div class="strat-status">
+        <span class="strat-dot" id="strat-dot" aria-hidden="true"></span>
+        <span id="strat-status-text">正在加载最新取源策略…</span>
+      </div>
+      <button type="button" class="strat-refresh" id="strat-refresh-btn" onclick="loadStrategies(true)">刷新列表</button>
+    </div>
+    <div class="strat-grid" id="strat-grid" aria-live="polite">
+      <div class="strat-empty"><strong>正在同步取源策略…</strong>稍候即可查看官方策略包与社区分享策略。</div>
+    </div>
+    <p class="tool-note">如何分享策略：在桌面端打开「播放诊断 → 自动获取播放源 → 自定义策略 / AI 自检修复 → 上传策略」，通过沙盒试播与去重校验后即可实时发布到这里（绝不含账号、Cookie、代理密码或设备标识）。</p>
   </section>
 
   <section id="faq">
@@ -385,6 +387,167 @@ function startDownload(base,o){
   body.appendChild(wrap);
   var tmp=document.createElement('a');tmp.href=base+o.file;document.body.appendChild(tmp);tmp.click();tmp.remove();
 }
+
+/* live strategy hub */
+var STRATEGY_API_BASE=(window.STRATEGY_API_BASE||'').replace(/\/+$/,'');
+var OFFICIAL_FALLBACK_URLS=[
+  'https://cdn.jsdelivr.net/gh/jackotom/hongguo-drama@main/source-packs/hongguo-playback.payload.json',
+  'https://raw.githubusercontent.com/jackotom/hongguo-drama/main/source-packs/hongguo-playback.payload.json'
+];
+function toBase64Url(str){
+  var bytes=new TextEncoder().encode(str),bin='';
+  for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function buildImportHref(routes,label,id){
+  var payload=toBase64Url(JSON.stringify({routes:routes||[]}));
+  var q=[];
+  if(id)q.push('id='+encodeURIComponent(id));
+  if(label)q.push('name='+encodeURIComponent(label));
+  q.push('payload='+encodeURIComponent(payload));
+  return 'hongguo-drama://import-strategy?'+q.join('&');
+}
+function copyPlainText(text,btn,idleText){
+  var done=function(ok){
+    btn.textContent=ok?'已复制 JSON ✓':'复制失败，请重试';
+    setTimeout(function(){btn.textContent=idleText},2200);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(fallbackCopy(text))});
+  }else{done(fallbackCopy(text))}
+}
+function formatDateText(iso){
+  if(!iso)return '';
+  try{var d=new Date(iso);return isNaN(d.getTime())?'':d.toLocaleString('zh-CN',{hour12:false})}catch(_){return ''}
+}
+function renderStrategyCard(opts){
+  var card=document.createElement('article');
+  card.className='strat-card'+(opts.isOfficial?' is-official':'');
+  var head=document.createElement('div');head.className='tool-head';
+  var title=document.createElement('h3');title.className='tool-name';title.textContent=opts.title;
+  var badge=document.createElement('span');badge.className='tool-badge '+(opts.isOfficial?'gh':'free');badge.textContent=opts.badge;
+  head.appendChild(title);head.appendChild(badge);card.appendChild(head);
+
+  var meta=document.createElement('div');meta.className='strat-meta';
+  var routes=Array.isArray(opts.routes)?opts.routes:[];
+  var rc=document.createElement('span');rc.textContent=routes.length+' 条路由';meta.appendChild(rc);
+  if(opts.shortFingerprint){var fp=document.createElement('code');fp.textContent='#'+opts.shortFingerprint;meta.appendChild(fp)}
+  if(opts.timeText){var tm=document.createElement('span');tm.textContent=opts.timeText;meta.appendChild(tm)}
+  card.appendChild(meta);
+
+  if(opts.desc){
+    var desc=document.createElement('p');desc.className='tool-desc';desc.textContent=opts.desc;card.appendChild(desc);
+  }
+  if(routes.length){
+    var rbox=document.createElement('div');rbox.className='strat-routes';
+    routes.slice().sort(function(a,b){return Number(a.order||100)-Number(b.order||100)}).forEach(function(r){
+      var chip=document.createElement('span');chip.className='strat-route-chip';
+      chip.textContent=r.id+(r.auth?' · '+r.auth:'')+(r.enabled===false?' (禁用)':'');
+      rbox.appendChild(chip);
+    });
+    card.appendChild(rbox);
+  }
+
+  var links=document.createElement('div');links.className='tool-links';
+  if(routes.length){
+    var imp=document.createElement('a');imp.className='tool-link primary';
+    imp.href=buildImportHref(routes,opts.title,opts.id||'');imp.textContent='一键导入软件 ↗';
+    links.appendChild(imp);
+    var jsonStr=JSON.stringify({format:1,label:opts.title,summary:opts.desc||'',routes:routes},null,2);
+    var cp=document.createElement('button');cp.type='button';cp.className='tool-link secondary';
+    cp.textContent='复制策略 JSON';
+    cp.onclick=function(){copyPlainText(jsonStr,cp,'复制策略 JSON')};
+    links.appendChild(cp);
+  }
+  if(opts.extraHref){
+    var ext=document.createElement('a');ext.className='tool-link secondary';
+    ext.href=opts.extraHref;ext.target='_blank';ext.rel='noopener noreferrer';ext.textContent=opts.extraLabel;
+    links.appendChild(ext);
+  }
+  card.appendChild(links);
+  return card;
+}
+async function fetchOfficialFallback(){
+  for(var i=0;i<OFFICIAL_FALLBACK_URLS.length;i++){
+    try{
+      var res=await fetch(OFFICIAL_FALLBACK_URLS[i],{cache:'no-store'});
+      if(!res.ok)continue;
+      var payload=await res.json();
+      var routes=(payload.policy&&payload.policy.routes)||payload.routes;
+      if(Array.isArray(routes)&&routes.length){
+        return {revision:Number(payload.revision||0),issuedAt:payload.issuedAt||'',routes:routes};
+      }
+    }catch(_){}
+  }
+  return null;
+}
+async function loadStrategies(manual){
+  var grid=el('strat-grid'),dot=el('strat-dot'),statusEl=el('strat-status-text'),btn=el('strat-refresh-btn');
+  if(!grid)return;
+  if(btn){btn.disabled=true;btn.textContent=manual?'刷新中…':'加载中…'}
+  var official=null,items=[],apiLive=false;
+  try{
+    var res=await fetch((STRATEGY_API_BASE||'')+'/api/strategies',{cache:'no-store',headers:{Accept:'application/json'}});
+    if(res.ok){
+      var data=await res.json();
+      if(data&&typeof data==='object'){
+        apiLive=true;
+        official=data.official||null;
+        items=Array.isArray(data.strategies)?data.strategies:(Array.isArray(data.items)?data.items:[]);
+      }
+    }
+  }catch(_){}
+  if(!official)official=await fetchOfficialFallback();
+
+  grid.innerHTML='';
+  if(official&&Array.isArray(official.routes)&&official.routes.length){
+    var revLabel=official.revision?'官方签名策略包 v'+official.revision:'官方签名策略包';
+    grid.appendChild(renderStrategyCard({
+      isOfficial:true,
+      title:revLabel,
+      badge:'官方签名 · 自动同步',
+      routes:official.routes,
+      shortFingerprint:official.shortFingerprint||'',
+      timeText:official.issuedAt?'发布于 '+formatDateText(official.issuedAt):'',
+      desc:'软件默认内置并每 6 小时自动校验更新的官方签名取源策略；如本地被改乱可随时在软件内一键还原。',
+      extraHref:'https://github.com/jackotom/hongguo-drama/tree/main/source-packs',
+      extraLabel:'查看策略源码 ↗'
+    }));
+  }
+  if(items.length){
+    items.forEach(function(item){
+      var vm=item.verifiedMeta||{};
+      var badgeText=vm.matchedRoute?('社区实测 · '+vm.matchedRoute+(vm.quality?' · '+vm.quality:'')):'社区实时分享';
+      grid.appendChild(renderStrategyCard({
+        isOfficial:false,
+        id:item.id||'',
+        title:item.summary||item.label||'社区取源策略',
+        badge:badgeText,
+        routes:item.routes||[],
+        shortFingerprint:item.shortFingerprint||(item.fingerprint?String(item.fingerprint).slice(0,12):''),
+        timeText:item.createdAt?formatDateText(item.createdAt):'',
+        desc:'社区用户通过沙盒实测上传的脱敏路由规则；点击「一键导入软件」或复制 JSON 粘贴至桌面端即可沙盒验证启用。'
+      }));
+    });
+  }else{
+    var empty=document.createElement('div');empty.className='strat-empty';
+    var st=document.createElement('strong');
+    st.textContent=apiLive?'暂时还没有社区上传策略':'社区实时接口待部署（官方策略包已可用）';
+    empty.appendChild(st);
+    empty.appendChild(document.createTextNode(apiLive
+      ?'欢迎在桌面端「播放诊断 → 自定义策略 / AI 自检修复 → 上传策略」分享你的实测方案，提交后这里会秒级实时展示。'
+      :'Cloudflare Worker 绑定 /api/strategies 路由后，用户在桌面端上传的脱敏策略会在这里秒级实时刷新显示。'));
+    grid.appendChild(empty);
+  }
+  if(dot)dot.className='strat-dot '+(apiLive?'live':'fallback');
+  if(statusEl){
+    statusEl.textContent=apiLive
+      ?('官网实时策略库已连接 · '+items.length+' 条社区策略'+(official&&official.revision?' · 官方包 v'+official.revision:''))
+      :('已同步官方策略包'+(official&&official.revision?' v'+official.revision:'')+' · 社区实时上传接口待绑定 Cloudflare Worker');
+  }
+  if(btn){btn.disabled=false;btn.textContent='刷新列表'}
+}
+loadStrategies(false);
 </script>
 </body>
 </html>
