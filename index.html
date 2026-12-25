@@ -389,7 +389,9 @@ function startDownload(base,o){
 }
 
 /* live strategy hub */
-var STRATEGY_API_BASE=(window.STRATEGY_API_BASE||'').replace(/\/+$/,'');
+var STRATEGY_API_CANDIDATES=(window.STRATEGY_API_BASE
+  ?[String(window.STRATEGY_API_BASE).replace(/\/+$/,'')+'/api/strategies']
+  :['https://hongguo-strategy-hub.strategy-hub-worker.workers.dev/api/strategies','/api/strategies']);
 var OFFICIAL_FALLBACK_URLS=[
   'https://cdn.jsdelivr.net/gh/jackotom/hongguo-drama@main/source-packs/hongguo-playback.payload.json',
   'https://raw.githubusercontent.com/jackotom/hongguo-drama/main/source-packs/hongguo-playback.payload.json'
@@ -486,17 +488,20 @@ async function loadStrategies(manual){
   if(!grid)return;
   if(btn){btn.disabled=true;btn.textContent=manual?'刷新中…':'加载中…'}
   var official=null,items=[],apiLive=false;
-  try{
-    var res=await fetch((STRATEGY_API_BASE||'')+'/api/strategies',{cache:'no-store',headers:{Accept:'application/json'}});
-    if(res.ok){
-      var data=await res.json();
-      if(data&&typeof data==='object'){
-        apiLive=true;
-        official=data.official||null;
-        items=Array.isArray(data.strategies)?data.strategies:(Array.isArray(data.items)?data.items:[]);
+  for(var ci=0;ci<STRATEGY_API_CANDIDATES.length;ci++){
+    try{
+      var res=await fetch(STRATEGY_API_CANDIDATES[ci],{cache:'no-store',headers:{Accept:'application/json'}});
+      if(res.ok){
+        var data=await res.json();
+        if(data&&typeof data==='object'&&(data.official||Array.isArray(data.strategies)||Array.isArray(data.items))){
+          apiLive=true;
+          official=data.official||null;
+          items=Array.isArray(data.strategies)?data.strategies:(Array.isArray(data.items)?data.items:[]);
+          break;
+        }
       }
-    }
-  }catch(_){}
+    }catch(_){}
+  }
   if(!official)official=await fetchOfficialFallback();
 
   grid.innerHTML='';
