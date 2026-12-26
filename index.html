@@ -139,6 +139,9 @@ details.strat-detail[open] summary{color:#d63628}
 .strat-empty{grid-column:1 / -1;padding:22px 24px;border-radius:20px;text-align:center;
   background:rgba(255,255,255,.64);border:1px dashed rgba(0,0,0,.12);font-size:13.5px;color:#6e6e73;line-height:1.75}
 .strat-empty strong{display:block;color:#1d1d1f;font-size:14.5px;margin-bottom:4px}
+.strat-quota-note{margin-top:10px;padding:9px 14px;border-radius:12px;font-size:12px;line-height:1.6;
+  color:#9a5b00;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.24);text-align:center}
+.strat-quota-note[hidden]{display:none}
 button.tool-link{border:none;cursor:pointer;font-family:inherit}
 #faq{margin-top:40px}
 @media(max-width:720px){.btn-big{padding:16px 30px;font-size:16.5px}}
@@ -269,6 +272,7 @@ button.btn{border:none;cursor:pointer;font-family:inherit}
         <button type="button" class="strat-refresh" id="strat-refresh-btn" onclick="loadStrategies(true)">刷新列表</button>
       </div>
     </div>
+    <p class="strat-quota-note" id="strat-quota-note" hidden></p>
     <div class="strat-grid" id="strat-grid" aria-live="polite">
       <div class="strat-empty"><strong>正在同步取源策略…</strong>稍候即可查看官方策略包与社区分享策略。</div>
     </div>
@@ -428,7 +432,7 @@ var OFFICIAL_FALLBACK_URLS=[
   'https://raw.githubusercontent.com/jackotom/hongguo-drama/main/source-packs/hongguo-playback.payload.json'
 ];
 var STRAT_PAGE_SIZE=6;
-var stratState={official:null,items:[],apiLive:false,query:'',expanded:false};
+var stratState={official:null,items:[],apiLive:false,quotaExceeded:false,quotaNotice:'',query:'',expanded:false};
 function toBase64Url(str){
   var bytes=new TextEncoder().encode(str),bin='';
   for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
@@ -625,9 +629,18 @@ function toggleStrategyExpand(){
 }
 function renderStrategySection(){
   var grid=el('strat-grid'),dot=el('strat-dot'),statusEl=el('strat-status-text'),
-    searchEl=el('strat-search'),moreWrap=el('strat-more-wrap');
+    searchEl=el('strat-search'),moreWrap=el('strat-more-wrap'),quotaEl=el('strat-quota-note');
   if(!grid)return;
-  var official=stratState.official,items=stratState.items,apiLive=stratState.apiLive;
+  var official=stratState.official,items=stratState.items,apiLive=stratState.apiLive,quotaExceeded=stratState.quotaExceeded;
+  if(quotaEl){
+    if(quotaExceeded){
+      quotaEl.textContent=stratState.quotaNotice||'今日云端额度已满，社区策略暂不可用（官方策略包仍可正常导入），次日北京时间 08:00 自动重置。';
+      quotaEl.hidden=false;
+    }else{
+      quotaEl.hidden=true;
+      quotaEl.textContent='';
+    }
+  }
   if(searchEl){
     searchEl.hidden=items.length===0;
     if(items.length===0&&stratState.query){stratState.query='';searchEl.value=''}
@@ -683,11 +696,15 @@ function renderStrategySection(){
   }else{
     var empty=document.createElement('div');empty.className='strat-empty';
     var st=document.createElement('strong');
-    st.textContent=apiLive?'暂时还没有社区上传策略':'社区实时接口待部署（官方策略包已可用）';
+    st.textContent=quotaExceeded
+      ?'今日云端策略额度已满（官方策略包仍可用）'
+      :(apiLive?'暂时还没有社区上传策略':'社区实时接口待部署（官方策略包已可用）');
     empty.appendChild(st);
-    empty.appendChild(document.createTextNode(apiLive
-      ?'欢迎在桌面端「播放诊断 → 自定义策略 / AI 自检修复 → 上传策略」分享你的实测方案，提交后这里会秒级实时展示。'
-      :'Cloudflare Worker 绑定 /api/strategies 路由后，用户在桌面端上传的脱敏策略会在这里秒级实时刷新显示。'));
+    empty.appendChild(document.createTextNode(quotaExceeded
+      ?'社区策略接口已达到今日免费额度上限，次日北京时间 08:00 自动重置；上方官方策略包不受影响，仍可一键导入。'
+      :(apiLive
+        ?'欢迎在桌面端「播放诊断 → 自定义策略 / AI 自检修复 → 上传策略」分享你的实测方案，提交后这里会秒级实时展示。'
+        :'Cloudflare Worker 绑定 /api/strategies 路由后，用户在桌面端上传的脱敏策略会在这里秒级实时刷新显示。')));
     grid.appendChild(empty);
   }
   if(moreWrap){
@@ -704,12 +721,14 @@ function renderStrategySection(){
       moreWrap.hidden=true;
     }
   }
-  if(dot)dot.className='strat-dot '+(apiLive?'live':'fallback');
+  if(dot)dot.className='strat-dot '+(apiLive&&!quotaExceeded?'live':'fallback');
   if(statusEl){
     var countText=q?('匹配 '+filtered.length+' / '+items.length+' 条社区策略'):(items.length+' 条社区策略');
-    statusEl.textContent=apiLive
-      ?('官网实时策略库已连接 · '+countText+(official&&official.revision?' · 官方包 v'+official.revision:''))
-      :('已同步官方策略包'+(official&&official.revision?' v'+official.revision:'')+' · 社区实时上传接口待绑定 Cloudflare Worker');
+    statusEl.textContent=quotaExceeded
+      ?('今日云端额度已满（北京时间 08:00 重置）'+(official&&official.revision?' · 已同步官方包 v'+official.revision:''))
+      :(apiLive
+        ?('官网实时策略库已连接 · '+countText+(official&&official.revision?' · 官方包 v'+official.revision:''))
+        :('已同步官方策略包'+(official&&official.revision?' v'+official.revision:'')+' · 社区实时上传接口待绑定 Cloudflare Worker'));
   }
 }
 async function fetchOfficialFallback(){
@@ -730,14 +749,25 @@ async function loadStrategies(manual){
   var grid=el('strat-grid'),btn=el('strat-refresh-btn');
   if(!grid)return;
   if(btn){btn.disabled=true;btn.textContent=manual?'刷新中…':'加载中…'}
-  var official=null,items=[],apiLive=false;
+  var official=null,items=[],apiLive=false,quotaExceeded=false,quotaNotice='';
   for(var ci=0;ci<STRATEGY_API_CANDIDATES.length;ci++){
     try{
-      var res=await fetch(STRATEGY_API_CANDIDATES[ci],{cache:'no-store',headers:{Accept:'application/json'}});
+      var reqUrl=STRATEGY_API_CANDIDATES[ci]+(manual?'?refresh=1':'');
+      var res=await fetch(reqUrl,{cache:manual?'no-store':'default',headers:{Accept:'application/json'}});
+      if(res.status===429){
+        quotaExceeded=true;
+        try{
+          var errData=await res.json();
+          if(errData&&errData.error)quotaNotice=String(errData.error);
+        }catch(_){}
+        break;
+      }
       if(res.ok){
         var data=await res.json();
         if(data&&typeof data==='object'&&(data.official||Array.isArray(data.strategies)||Array.isArray(data.items))){
-          apiLive=true;
+          apiLive=!data.quotaExceeded;
+          quotaExceeded=Boolean(data.quotaExceeded);
+          quotaNotice=data.notice?String(data.notice):'';
           official=data.official||null;
           items=Array.isArray(data.strategies)?data.strategies:(Array.isArray(data.items)?data.items:[]);
           break;
@@ -749,6 +779,8 @@ async function loadStrategies(manual){
   stratState.official=official;
   stratState.items=items;
   stratState.apiLive=apiLive;
+  stratState.quotaExceeded=quotaExceeded;
+  stratState.quotaNotice=quotaNotice;
   renderStrategySection();
   if(btn){btn.disabled=false;btn.textContent='刷新列表'}
 }
